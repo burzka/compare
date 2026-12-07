@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.png" width="128" alt="logo"></p>
+
 # Porównywarka plików binarnych
 
 Prosta aplikacja dla Windows do porównywania dwóch plików binarnych bajt po bajcie.
@@ -46,7 +48,7 @@ Uruchom `build.bat` (dwuklik albo z konsoli). Powstanie `BinCompare.exe` w tym s
 Ręcznie, bez skryptu:
 
 ```
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe -nologo -target:winexe -optimize -codepage:65001 -out:BinCompare.exe -r:System.Windows.Forms.dll -r:System.Drawing.dll BinCompare.cs HexView.cs
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe -nologo -target:winexe -optimize -codepage:65001 -win32icon:app.ico -out:BinCompare.exe -r:System.Windows.Forms.dll -r:System.Drawing.dll BinCompare.cs HexView.cs
 ```
 
 ## Pliki
@@ -54,3 +56,5 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe -nologo -target:winexe -
 - `BinCompare.cs` — okno główne, logika porównywania i raport.
 - `HexView.cs` — kontrolka podglądu szesnastkowego obu plików.
 - `build.bat` — skrypt kompilacji.
+- `logo.svg`, `logo.png`, `app.ico` — logo i ikona aplikacji.
+- `tools/MakeLogo.cs` — generator `app.ico` i `logo.png` (rysuje to samo co `logo.svg`).

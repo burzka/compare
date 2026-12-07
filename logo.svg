@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B6FE0"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <!-- tło -->
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
+  <!-- plik A -->
+  <path d="M40 64 a12 12 0 0 1 12 -12 h48 l20 20 v120 a12 12 0 0 1 -12 12 h-56 a12 12 0 0 1 -12 -12 z" fill="#FFFFFF"/>
+  <path d="M100 52 v14 a6 6 0 0 0 6 6 h14 z" fill="#C9D6F2"/>
+  <!-- plik B -->
+  <path d="M136 64 a12 12 0 0 1 12 -12 h48 l20 20 v120 a12 12 0 0 1 -12 12 h-56 a12 12 0 0 1 -12 -12 z" fill="#FFFFFF"/>
+  <path d="M196 52 v14 a6 6 0 0 0 6 6 h14 z" fill="#C9D6F2"/>
+  <!-- wiersze bajtów -->
+  <g fill="#A9BCE3">
+    <rect x="52" y="84"  width="44" height="12" rx="6"/>
+    <rect x="52" y="148" width="56" height="12" rx="6"/>
+    <rect x="52" y="172" width="34" height="12" rx="6"/>
+    <rect x="148" y="84"  width="44" height="12" rx="6"/>
+    <rect x="148" y="148" width="56" height="12" rx="6"/>
+    <rect x="148" y="172" width="34" height="12" rx="6"/>
+  </g>
+  <!-- podświetlony wiersz różnicy -->
+  <rect x="28" y="110" width="200" height="28" rx="14" fill="#FFB3B3" fill-opacity="0.45"/>
+  <rect x="52" y="118" width="56" height="12" rx="6" fill="#EF5B5B"/>
+  <rect x="148" y="118" width="36" height="12" rx="6" fill="#EF5B5B"/>
+</svg>

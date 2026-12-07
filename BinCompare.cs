@@ -232,7 +232,25 @@ namespace BinCompare
                 Margin = new Padding(S(12), S(11), S(3), S(3)),
                 Text = "Wskazówka: przeciągnij pliki na okno.  Enter = porównaj,  F3 / Shift+F3 = następna / poprzednia różnica."
             };
-            actions.Controls.AddRange(new Control[] { btnCompare, btnSwap, progress, hint });
+            var chkShell = new CheckBox
+            {
+                Text = "Dodaj „Porównaj” do menu prawego przycisku myszy",
+                AutoSize = true,
+                Margin = new Padding(S(16), S(11), S(3), S(3))
+            };
+            try { chkShell.Checked = ShellMenu.IsRegistered; } catch { }
+            chkShell.CheckedChanged += delegate
+            {
+                try
+                {
+                    if (chkShell.Checked) ShellMenu.Register(); else ShellMenu.Unregister();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this, "Nie udało się zmienić menu kontekstowego:\n" + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            };
+            actions.Controls.AddRange(new Control[] { btnCompare, btnSwap, progress, chkShell, hint });
             AcceptButton = btnCompare;
 
             // --- wynik ---
@@ -631,6 +649,17 @@ namespace BinCompare
             try { if (Environment.OSVersion.Version.Major >= 6) SetProcessDPIAware(); } catch { }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+            // obsługa menu kontekstowego Eksploratora
+            if (args.Length >= 1 && args[0] == "--register") { ShellMenu.Register(); return; }
+            if (args.Length >= 1 && args[0] == "--unregister") { ShellMenu.Unregister(); return; }
+            if (args.Length >= 2 && args[0] == "--pick")
+            {
+                var pair = ShellMenu.Pick(args[1]);
+                if (pair == null) return;
+                args = pair;
+            }
+
             var f = new MainForm();
             f.SetFiles(args.Length > 0 ? args[0] : null, args.Length > 1 ? args[1] : null);
             f.AutoCompare = args.Length > 1;

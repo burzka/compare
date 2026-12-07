@@ -31,6 +31,21 @@ który jest wbudowany w Windows 10 i 11.
 | Ctrl + kółko myszy | Zmiana rozmiaru czcionki podglądu |
 | Strzałki, PgUp/PgDn, Home/End | Przewijanie podglądu (gdy jest aktywny) |
 
+## Menu prawego przycisku myszy
+
+W oknie programu zaznacz **Dodaj „Porównaj” do menu prawego przycisku myszy**.
+Nie są potrzebne uprawnienia administratora (wpis trafia do `HKEY_CURRENT_USER`).
+Odznaczenie pola usuwa pozycję z menu.
+
+- **Dwa pliki naraz:** zaznacz oba w Eksploratorze, prawy przycisk → **Porównaj (BinCompare)**.
+- **Pliki z różnych folderów:** prawy przycisk na pierwszym pliku → **Porównaj (BinCompare)**
+  (zostanie zapamiętany jako plik A), potem to samo na drugim pliku.
+
+W Windows 11 pozycja jest w menu **Pokaż więcej opcji** (albo pod Shift + F10).
+Po przeniesieniu `BinCompare.exe` w inne miejsce zaznacz pole ponownie.
+
+Z wiersza poleceń: `BinCompare.exe --register` / `BinCompare.exe --unregister`.
+
 ## Uruchamianie z wiersza poleceń
 
 ```
@@ -48,13 +63,14 @@ Uruchom `build.bat` (dwuklik albo z konsoli). Powstanie `BinCompare.exe` w tym s
 Ręcznie, bez skryptu:
 
 ```
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe -nologo -target:winexe -optimize -codepage:65001 -win32icon:app.ico -out:BinCompare.exe -r:System.Windows.Forms.dll -r:System.Drawing.dll BinCompare.cs HexView.cs
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe -nologo -target:winexe -optimize -codepage:65001 -win32icon:app.ico -out:BinCompare.exe -r:System.Windows.Forms.dll -r:System.Drawing.dll BinCompare.cs HexView.cs ShellMenu.cs
 ```
 
 ## Pliki
 
 - `BinCompare.cs` — okno główne, logika porównywania i raport.
 - `HexView.cs` — kontrolka podglądu szesnastkowego obu plików.
+- `ShellMenu.cs` — pozycja w menu kontekstowym Eksploratora.
 - `build.bat` — skrypt kompilacji.
 - `logo.svg`, `logo.png`, `app.ico` — logo i ikona aplikacji.
 - `tools/MakeLogo.cs` — generator `app.ico` i `logo.png` (rysuje to samo co `logo.svg`).
